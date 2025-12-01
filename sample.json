@@ -1,0 +1,87 @@
+[
+  {
+    "name": "AI 画质设定",
+    "items": [
+      {
+        "label": "超高清",
+        "content": "masterpiece, best quality, ultra-detailed, 8k,"
+      },
+      {
+        "label": "写实风",
+        "content": "realistic, photorealistic, raw photo, dslr,"
+      },
+      {
+        "label": "电影光效",
+        "content": "cinematic lighting, volumetric lighting, ray tracing,"
+      },
+      {
+        "label": "胶片感",
+        "content": "film grain, analog style, Kodak Portra 400,"
+      }
+    ]
+  },
+  {
+    "name": "AI 画面主体",
+    "items": [
+      {
+        "label": "赛博少女",
+        "content": "1girl, cyberpunk jacket, neon lights background, futuristic city,"
+      },
+      {
+        "label": "森林精灵",
+        "content": "1girl, elf ears, white dress, nature, forest, flowers, sunlight,"
+      },
+      {
+        "label": "机甲战士",
+        "content": "mecha robot, sci-fi armor, glowing eyes, battle field, debris,"
+      }
+    ]
+  },
+  {
+    "name": "负面提示词(通用)",
+    "items": [
+      {
+        "label": "基础负面",
+        "content": "nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry,"
+      },
+      {
+        "label": "去变形",
+        "content": "mutated hands, poorly drawn face, mutation, deformed, ugly, cross-eyed,"
+      }
+    ]
+  },
+  {
+    "name": "邮件-开头",
+    "items": [
+      {
+        "label": "正式问候",
+        "content": "尊敬的客户您好，"
+      },
+      {
+        "label": "同事问候",
+        "content": "Hi Team,"
+      },
+      {
+        "label": "回复感谢",
+        "content": "感谢您的来信，关于您提到的问题，"
+      }
+    ]
+  },
+  {
+    "name": "邮件-结尾",
+    "items": [
+      {
+        "label": "期待回复",
+        "content": "期待您的回复，祝好。"
+      },
+      {
+        "label": "如有疑问",
+        "content": "如有任何疑问，请随时与我联系。"
+      },
+      {
+        "label": "正式落款",
+        "content": "顺颂商祺"
+      }
+    ]
+  }
+]

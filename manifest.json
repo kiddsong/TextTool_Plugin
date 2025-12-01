@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "模块化文案助手",
+  "version": "1.1",
+  "description": "快速组合常用语段，一键生成并填入网页。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "打开文案助手"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

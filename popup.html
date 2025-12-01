@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文案助手</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #334155;
+            --text-sub: #64748b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --active-sub: #ecfdf5; 
+            --active-sub-text: #059669; 
+        }
+
+        body {
+            width: 380px;
+            height: 580px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 12px;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* 顶部主导航 */
+        .tabs {
+            display: flex;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            flex-shrink: 0;
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-sub);
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            background: #eff6ff;
+        }
+
+        /* 内容面板 */
+        .content {
+            flex: 1;
+            padding: 0; 
+            overflow-y: hidden; 
+            display: none;
+            flex-direction: column;
+        }
+        .content.active { display: flex; }
+        
+        #panel-manage { padding: 12px; overflow-y: auto; }
+
+        /* --- 生成页顶部分类导航 --- */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 8px;
+            padding: 12px;
+            background: #f1f5f9; 
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        
+        .nav-item {
+            padding: 4px 12px;
+            border-radius: 15px;
+            background: #ffffff; 
+            border: 1px solid var(--border); 
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .nav-item:hover { 
+            background: #ffffff; 
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-item.has-selection {
+            background: var(--active-sub);
+            color: var(--active-sub-text);
+            border-color: var(--success);
+        }
+
+        /* --- 生成页：标签展示区 --- */
+        #renderArea {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            align-content: flex-start; 
+            background-color: #fff; 
+        }
+
+        .tags-wrapper { 
+            display: flex; flex-wrap: wrap; gap: 8px; 
+            align-content: flex-start;
+        }
+        
+        .chip-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 5px 12px;
+            border-radius: 16px; 
+            font-size: 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.1s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            width: auto !important; 
+            max-width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chip-btn:hover { border-color: var(--primary); color: var(--primary); background: #eff6ff; }
+        .chip-btn:active { background: #dbeafe; }
+        
+        .chip-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chip-btn.active:hover {
+            filter: brightness(1.1);
+            color: white; 
+        }
+
+        /* 通用控件 */
+        h3 { 
+            margin: 0 0 8px 0; 
+            font-size: 13px; 
+            color: var(--text-main); 
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 12px;
+            background: #fff;
+        }
+        input:focus, textarea:focus { outline: 1px solid var(--primary); border-color: var(--primary); }
+
+        button {
+            width: 100%; padding: 6px; background: var(--primary); color: white;
+            border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;
+            transition: 0.1s;
+        }
+        button:hover { filter: brightness(1.1); }
+        button:active { transform: translateY(1px); }
+        button.secondary { background: var(--text-sub); }
+        button.danger { background: var(--danger); }
+        button.success { background: var(--success); }
+        button.success:hover { background: #059669; }
+
+        button.outline { background: transparent; border: 1px solid var(--border); color: var(--text-sub); }
+        button.outline:hover { background: #f1f5f9; color: var(--text-main); }
+        button.icon-btn { width: auto; padding: 2px 6px; font-size: 10px; border-radius: 3px;}
+
+        /* 底部输出区 */
+        .output-area {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 10px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            flex-shrink: 0; 
+        }
+        #finalOutput { height: 80px; font-family: monospace; font-size: 12px; line-height: 1.4; resize: none; border-color: #cbd5e1;}
+
+        /* 管理页样式 */
+        .manage-card { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-bottom: 10px; }
+        .manage-list { margin-top: 10px; }
+        .manage-cat-row { background: #f1f5f9; padding: 6px 8px; border-radius: 4px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .manage-item-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 4px 20px; border-bottom: 1px dashed var(--border); }
+        .manage-item-row:last-child { border-bottom: none; }
+        .manage-item-row:hover { background: #f8fafc; }
+        .item-preview { font-size: 11px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; margin-left: 8px; }
+
+        .toast { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 6px 12px; border-radius: 20px; font-size: 11px; display: none; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        
+        /* 正在编辑状态的高亮 */
+        .manage-item-row.editing { background: #eff6ff; border-left: 3px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="tabs">
+        <div class="tab active" data-target="panel-generate">✨ 生成</div>
+        <div class="tab" data-target="panel-manage">🛠️ 管理</div>
+    </div>
+
+    <!-- 1. 生成面板 -->
+    <div id="panel-generate" class="content active">
+        <div id="categoryNavContainer" class="category-nav"></div>
+        <div id="renderArea"></div>
+        
+        <div class="output-area">
+            <textarea id="finalOutput" placeholder="点击上方标签，内容显示在此..."></textarea>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+                <button id="clearBtn" class="outline" style="flex:1">清空</button>
+                <button id="copyBtn" style="flex:1.5">复制</button>
+                <button id="insertBtn" class="success" style="flex:1.5">填入网页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 管理面板 -->
+    <div id="panel-manage" class="content">
+        
+        <div class="manage-card">
+            <h3>新建 / 编辑</h3>
+            <!-- 修改了这一行，增加了 cancelCatEditBtn -->
+            <div style="display:flex; gap:5px; margin-bottom: 8px;">
+                <input type="text" id="newCategoryName" placeholder="新分类名称..." style="margin:0">
+                <button id="addCatBtn" class="secondary" style="width:60px">建分类</button>
+                <button id="cancelCatEditBtn" class="outline" style="display:none; width:40px">取消</button>
+            </div>
+            
+            <div style="border-top:1px dashed var(--border); padding-top:8px; margin-top:8px;">
+                <select id="categorySelect"><option value="">选择分类...</option></select>
+                <div style="display:flex; gap:5px;">
+                    <input type="text" id="labelName" placeholder="标签 (如: 正式版)" style="flex:1">
+                </div>
+                <textarea id="labelText" rows="2" placeholder="输入文案内容..."></textarea>
+                <div style="display:flex; gap:5px;">
+                    <button id="addItemBtn">添加一条文案</button>
+                    <!-- 新增：取消编辑按钮，默认隐藏 -->
+                    <button id="cancelEditBtn" class="outline" style="display:none; width: 30%">取消</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="manage-card" style="padding:0; border:none; background:transparent;">
+            <h3>
+                现有数据
+                <div style="display:flex; gap:5px;">
+                    <button id="exportBtn" class="outline icon-btn">备份</button>
+                    <button id="importBtn" class="outline icon-btn">导入</button>
+                    <button id="clearAllBtn" class="danger icon-btn">清空</button>
+                </div>
+            </h3>
+            <div id="manageListArea" class="manage-list"></div>
+        </div>
+        
+        <input type="file" id="fileInput" accept=".json" style="display:none">
+    </div>
+
+    <div id="toast" class="toast">完成</div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
